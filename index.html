@@ -33,6 +33,38 @@
 @media(max-width:1000px){:root{--sidebar:230px}.main{padding:24px 22px 45px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.app{display:flex;flex-direction:column;min-height:100vh}.header{height:64px;padding:0 14px;position:sticky}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:9px}.header-right{gap:6px}.course-chip{padding:6px 9px}.course-chip strong{font-size:11px}.course-chip small{display:none}.sidebar{min-height:unset;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line)}.course-identity{display:none}.side-caption{display:none}.nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{white-space:nowrap;width:auto;flex:none;padding:9px 11px}.side-bottom{display:none}.main{padding:18px 14px 35px}.breadcrumb{margin-bottom:14px}.welcome{grid-template-columns:1fr}.welcome-main{padding:25px}.focus-card{display:none}.cards{grid-template-columns:1fr 1fr}.tile{min-height:145px;padding:14px}.path-list{grid-template-columns:1fr}.switcher{left:10px;top:57px;width:calc(100vw - 20px);padding:15px}.workspace iframe{min-height:75vh}}
 @media(max-width:420px){.cards{grid-template-columns:1fr}.language-grid{grid-template-columns:1fr}.course-chip .flag{font-size:16px}.course-chip{gap:6px}}
+
+/* Personalização avançada por curso */
+:root{--secondary:#b18a4b;--font-ui:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-display:Georgia,serif;--font-scale:1;--radius-scale:1;--text-color:var(--ink)}
+body{font-family:var(--font-ui);font-size:calc(14px * var(--font-scale));color:var(--text-color)}
+h1,.identity-title,.section-head h2,.tile h3,.path-item strong,.focus-card strong,.switch-top h2{font-family:var(--font-display)}
+.welcome-main p{color:var(--muted)}.nav button{color:var(--muted)}
+.tile,.focus-card,.path-item,.workspace,.welcome-main,.side-note,.language,.switcher{border-radius:calc(16px * var(--radius-scale))}
+.header-tools{display:flex;align-items:center;gap:8px}
+.tool-button{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);display:grid;place-items:center;font-size:16px}
+.tool-button:hover{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.theme-drawer{position:fixed;z-index:90;right:0;top:0;height:100dvh;width:min(430px,100vw);background:var(--surface);color:var(--ink);border-left:1px solid var(--line);box-shadow:-24px 0 70px rgba(0,0,0,.16);transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.theme-drawer.open{transform:translateX(0)}
+.drawer-scrim{position:fixed;inset:0;background:rgba(10,15,12,.42);z-index:85;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-scrim.open{opacity:1;pointer-events:auto}
+.drawer-head{padding:22px 22px 17px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.drawer-head h2{font:26px var(--font-display);margin:4px 0 3px}.drawer-head p{margin:0;color:var(--muted);font-size:11px}
+.drawer-close{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;width:34px;height:34px}
+.drawer-course{margin:15px 20px 0;padding:11px 13px;background:var(--soft);border-radius:12px;display:flex;align-items:center;gap:10px}.drawer-course .flag{font-size:22px}.drawer-course strong{display:block;font-size:12px}.drawer-course small{display:block;color:var(--muted);font-size:10px}
+.drawer-tabs{display:flex;gap:5px;padding:14px 20px 0;overflow-x:auto}.drawer-tab{border:0;background:transparent;color:var(--muted);padding:9px 11px;border-bottom:2px solid transparent;font-size:11px;font-weight:700;white-space:nowrap}.drawer-tab.active{color:var(--accent);border-color:var(--accent)}
+.drawer-content{padding:18px 20px 30px;overflow:auto;flex:1}
+.setting-group{margin-bottom:21px}.setting-title{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800;margin:0 0 10px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.setting-label strong{display:block;font-size:12px}.setting-label small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.color-control{display:flex;align-items:center;gap:7px}.color-control input[type=color]{width:37px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:3px;cursor:pointer}.color-code{font:10px ui-monospace,monospace;color:var(--muted);width:62px}
+.choice-row{display:flex;flex-wrap:wrap;gap:7px}.choice{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 10px;font-size:10px}.choice.active{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:800}
+.select-control{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 10px;border-radius:9px;font-size:11px;max-width:175px}
+.preset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.preset{border:1px solid var(--line);background:var(--surface);padding:10px;border-radius:11px;text-align:left;color:var(--ink)}.preset:hover{border-color:var(--accent)}.preset-swatches{display:flex;gap:4px;margin-bottom:7px}.preset-swatches i{height:16px;flex:1;border-radius:4px}.preset strong{font-size:11px}.preset small{display:block;color:var(--muted);font-size:9px}
+.preview-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text-color)}.preview-card strong{font:19px var(--font-display)}.preview-card p{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.drawer-actions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:var(--surface)}.drawer-actions button{flex:1}
+.mode-toggle{display:flex;gap:6px}.mode-toggle button{flex:1}
+.theme-drawer label{cursor:pointer}
+@media(max-width:720px){.header-tools{gap:5px}.tool-button{width:34px;height:34px}.header{padding-right:10px}.header-right{gap:5px}.course-chip{max-width:118px}.drawer-head{padding:18px}.drawer-content{padding:16px 18px 25px}}
+
 </style>
 </head>
 <body>
@@ -41,7 +73,7 @@
 <button class="brand" id="brandButton" aria-expanded="false" aria-controls="switcher">
 <span class="brand-mark">文</span><span class="brand-copy"><strong>ACADEMIA DE IDIOMAS</strong><small>Um ambiente · quatro jornadas independentes</small></span><span class="brand-chevron">⌄</span>
 </button>
-<div class="header-right"><div class="course-chip"><span class="flag" id="headerFlag">🇰🇷</span><span><strong id="headerName">Coreano</strong><small id="headerLevel">Hangul · Língua · Cultura</small></span></div><button class="header-icon" id="menuToggle" title="Recolher menu">☰</button></div>
+<div class="header-right"><div class="course-chip"><span class="flag" id="headerFlag">🇰🇷</span><span><strong id="headerName">Coreano</strong><small id="headerLevel">Hangul · Língua · Cultura</small></span></div><div class="header-tools"><button class="tool-button" id="darkToggle" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro">☾</button><button class="tool-button" id="appearanceButton" title="Personalizar este idioma" aria-label="Personalizar este idioma">⚙</button><button class="header-icon" id="menuToggle" title="Recolher menu">☰</button></div></div>
 <section class="switcher" id="switcher" aria-label="Escolher idioma">
 <div class="switch-top"><div><div class="overline">Mudar de jornada</div><h2>Qual idioma vamos estudar?</h2><div class="switch-desc">A identidade e as ferramentas mudam junto com o curso escolhido.</div></div><button class="close" id="closeSwitcher">✕</button></div>
 <div class="language-grid" id="languageGrid"></div>
@@ -67,6 +99,47 @@
 <section id="sectionView" class="section-view"><div class="section-head" style="margin-top:0"><div><div class="overline" id="sectionKicker">ÁREA DO CURSO</div><h2 id="viewTitle">Conteúdo do curso</h2><p id="viewDescription"></p></div><button class="secondary" id="openSection">Abrir no curso ↗</button></div><div class="cards" id="sectionCards"></div><div class="section-head"><div><h2>Continue no ambiente completo</h2><p>As lições, exercícios e materiais originais permanecem no curso independente.</p></div></div><button class="primary" id="launchSection">Abrir esta área no curso ↗</button></section>
 <section class="workspace" id="workspace"><div class="workspace-head"><div><strong id="workspaceTitle">Ambiente do curso</strong><small>Curso independente · conteúdo original</small></div><button class="secondary" id="backHome">← Voltar à Academia</button></div><iframe id="courseFrame" title="Conteúdo do curso" loading="lazy"></iframe></section>
 </main>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="theme-drawer" id="themeDrawer" aria-label="Personalização do curso" aria-hidden="true">
+ <div class="drawer-head"><div><div class="overline">ESTÚDIO DE APARÊNCIA</div><h2>Personalizar curso</h2><p>Preferências independentes para cada idioma.</p></div><button class="drawer-close" id="drawerClose" aria-label="Fechar personalização">✕</button></div>
+ <div class="drawer-course"><span class="flag" id="drawerFlag">🇰🇷</span><div><strong id="drawerCourseName">Coreano</strong><small>As alterações ficam salvas somente neste curso.</small></div></div>
+ <div class="drawer-tabs" role="tablist"><button class="drawer-tab active" data-tab="colors">Cores</button><button class="drawer-tab" data-tab="type">Tipografia</button><button class="drawer-tab" data-tab="mode">Tema</button><button class="drawer-tab" data-tab="presets">Modelos</button></div>
+ <div class="drawer-content">
+  <section class="drawer-panel" data-panel="colors">
+   <div class="setting-group"><div class="setting-title">Paleta do curso</div>
+    <div class="setting-row"><div class="setting-label"><strong>Fundo da página</strong><small>Área principal da plataforma</small></div><div class="color-control"><input type="color" id="colorBg"><code class="color-code" id="codeBg"></code></div></div>
+    <div class="setting-row"><div class="setting-label"><strong>Superfície / cor secundária</strong><small>Cartões, menus e painéis</small></div><div class="color-control"><input type="color" id="colorSurface"><code class="color-code" id="codeSurface"></code></div></div>
+    <div class="setting-row"><div class="setting-label"><strong>Cor principal</strong><small>Botões, destaques e seleção</small></div><div class="color-control"><input type="color" id="colorAccent"><code class="color-code" id="codeAccent"></code></div></div>
+    <div class="setting-row"><div class="setting-label"><strong>Cor de apoio</strong><small>Detalhes e elementos secundários</small></div><div class="color-control"><input type="color" id="colorSecondary"><code class="color-code" id="codeSecondary"></code></div></div>
+    <div class="setting-row"><div class="setting-label"><strong>Cor dos textos</strong><small>Texto principal e títulos</small></div><div class="color-control"><input type="color" id="colorText"><code class="color-code" id="codeText"></code></div></div>
+    <div class="setting-row"><div class="setting-label"><strong>Cor dos contornos</strong><small>Divisórias e bordas</small></div><div class="color-control"><input type="color" id="colorLine"><code class="color-code" id="codeLine"></code></div></div>
+   </div>
+   <div class="setting-group"><div class="setting-title">Prévia em tempo real</div><div class="preview-card"><div class="overline">EXEMPLO DE INTERFACE</div><strong>Uma jornada de aprendizado</strong><p>Veja como os tons e a hierarquia visual se comportam no seu curso.</p><button class="primary" type="button">Ação principal</button></div></div>
+  </section>
+  <section class="drawer-panel" data-panel="type" hidden>
+   <div class="setting-group"><div class="setting-title">Família tipográfica</div><div class="choice-row" id="fontChoices"><button class="choice" data-font="modern">Moderna</button><button class="choice" data-font="editorial">Editorial</button><button class="choice" data-font="rounded">Arredondada</button><button class="choice" data-font="classic">Clássica</button></div></div>
+   <div class="setting-group"><div class="setting-title">Tamanho da interface</div><div class="choice-row" id="sizeChoices"><button class="choice" data-size="compact">Compacto</button><button class="choice" data-size="normal">Padrão</button><button class="choice" data-size="large">Ampliado</button></div></div>
+   <div class="setting-group"><div class="setting-title">Formato dos componentes</div><div class="choice-row" id="radiusChoices"><button class="choice" data-radius="sharp">Geométrico</button><button class="choice" data-radius="balanced">Equilibrado</button><button class="choice" data-radius="soft">Suave</button></div></div>
+   <div class="setting-group"><div class="setting-title">Prévia tipográfica</div><div class="preview-card"><strong id="typePreviewTitle">Aprenda no seu ritmo.</strong><p id="typePreviewText">A tipografia escolhida é aplicada aos títulos, textos, menus e componentes da plataforma.</p></div></div>
+  </section>
+  <section class="drawer-panel" data-panel="mode" hidden>
+   <div class="setting-group"><div class="setting-title">Aparência do curso</div><div class="mode-toggle" id="modeChoices"><button class="choice" data-mode="light">☀ Claro</button><button class="choice" data-mode="dark">☾ Escuro</button><button class="choice" data-mode="system">◐ Sistema</button></div></div>
+   <div class="setting-group"><div class="setting-title">Como funciona</div><div class="preview-card"><strong>Tema independente por idioma</strong><p>O modo claro/escuro e as cores ficam associados ao curso atual. Ao trocar de idioma, suas escolhas daquele curso são restauradas.</p></div></div>
+  </section>
+  <section class="drawer-panel" data-panel="presets" hidden>
+   <div class="setting-group"><div class="setting-title">Paletas de inspiração</div><div class="preset-grid" id="presetGrid">
+    <button class="preset" data-preset="forest"><span class="preset-swatches"><i style="background:#f3f5ef"></i><i style="background:#fffefa"></i><i style="background:#35664e"></i><i style="background:#b18a4b"></i></span><strong>Floresta editorial</strong><small>Natural · sereno · clássico</small></button>
+    <button class="preset" data-preset="midnight"><span class="preset-swatches"><i style="background:#111827"></i><i style="background:#1f2937"></i><i style="background:#8b9cf6"></i><i style="background:#e6b86a"></i></span><strong>Midnight study</strong><small>Escuro · profundo · foco</small></button>
+    <button class="preset" data-preset="rose"><span class="preset-swatches"><i style="background:#faf0f2"></i><i style="background:#fffafa"></i><i style="background:#a64d61"></i><i style="background:#c18b70"></i></span><strong>Rose paper</strong><small>Suave · delicado · editorial</small></button>
+    <button class="preset" data-preset="ocean"><span class="preset-swatches"><i style="background:#eef4f8"></i><i style="background:#fff"></i><i style="background:#356d91"></i><i style="background:#54a6a0"></i></span><strong>Ocean clarity</strong><small>Frio · limpo · contemporâneo</small></button>
+    <button class="preset" data-preset="sand"><span class="preset-swatches"><i style="background:#f4efe5"></i><i style="background:#fffaf0"></i><i style="background:#8b6745"></i><i style="background:#bd9b62"></i></span><strong>Warm parchment</strong><small>Quente · papel · estudo</small></button>
+    <button class="preset" data-preset="graphite"><span class="preset-swatches"><i style="background:#202124"></i><i style="background:#292c30"></i><i style="background:#d1a85b"></i><i style="background:#8a9ba8"></i></span><strong>Graphite</strong><small>Escuro · minimalista · neutro</small></button>
+   </div></div>
+  </section>
+ </div>
+ <div class="drawer-actions"><button class="secondary" id="resetCourseTheme">Restaurar padrão</button><button class="primary" id="doneTheme">Concluir</button></div>
+</aside>
 </div>
 <script>
 const courses={
@@ -90,5 +163,48 @@ function launch(){const c=courses[active];inWorkspace=true;$("homeView").classLi
 function toggleSwitcher(){const open=$("switcher").classList.toggle("open");$("brandButton").setAttribute("aria-expanded",String(open))}
 $("brandButton").addEventListener("click",toggleSwitcher);$("closeSwitcher").addEventListener("click",()=>{$("switcher").classList.remove("open");$("brandButton").setAttribute("aria-expanded","false")});$("launchButton").addEventListener("click",launch);$("allContent").addEventListener("click",launch);$("focusButton").addEventListener("click",()=>showSection(courses[active].sections[1][0]));$("openSection").addEventListener("click",launch);$("launchSection").addEventListener("click",launch);$("backHome").addEventListener("click",showHome);$("menuToggle").addEventListener("click",()=>$("app").classList.toggle("sidebar-collapsed"));document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("switcher").classList.remove("open");$("brandButton").setAttribute("aria-expanded","false")}});document.addEventListener("click",e=>{if(!$("switcher").contains(e.target)&&!$("brandButton").contains(e.target)){$("switcher").classList.remove("open");$("brandButton").setAttribute("aria-expanded","false")}});
 render();
+
+/* Preferências visuais isoladas por idioma */
+const defaultThemes={
+ coreano:{bg:"#f7f2ee",surface:"#fffefa",accent:"#9b4542",secondary:"#c18b70",text:"#292523",line:"#e9dfda",mode:"light",font:"editorial",size:"normal",radius:"balanced"},
+ mandarim:{bg:"#f4f5ee",surface:"#fffefa",accent:"#35664e",secondary:"#b18a4b",text:"#222a25",line:"#e1e7dd",mode:"light",font:"editorial",size:"normal",radius:"balanced"},
+ japones:{bg:"#f8f2f3",surface:"#fffafa",accent:"#a64d61",secondary:"#c18b70",text:"#30262a",line:"#eadfe2",mode:"light",font:"editorial",size:"normal",radius:"balanced"},
+ ingles:{bg:"#f2f5f8",surface:"#fffefa",accent:"#42658e",secondary:"#5c9a9a",text:"#222a31",line:"#e0e6ec",mode:"light",font:"modern",size:"normal",radius:"balanced"}
+};
+const presets={
+ forest:{bg:"#f3f5ef",surface:"#fffefa",accent:"#35664e",secondary:"#b18a4b",text:"#263128",line:"#e1e7dd",mode:"light"},
+ midnight:{bg:"#111827",surface:"#1f2937",accent:"#9aa9ff",secondary:"#e6b86a",text:"#edf2f7",line:"#374151",mode:"dark"},
+ rose:{bg:"#faf0f2",surface:"#fffafa",accent:"#a64d61",secondary:"#c18b70",text:"#30262a",line:"#eadfe2",mode:"light"},
+ ocean:{bg:"#eef4f8",surface:"#ffffff",accent:"#356d91",secondary:"#54a6a0",text:"#202c36",line:"#dce6ed",mode:"light"},
+ sand:{bg:"#f4efe5",surface:"#fffaf0",accent:"#8b6745",secondary:"#bd9b62",text:"#342d24",line:"#e8decd",mode:"light"},
+ graphite:{bg:"#202124",surface:"#292c30",accent:"#d1a85b",secondary:"#8a9ba8",text:"#f1f1ef",line:"#414448",mode:"dark"}
+};
+const fontMap={modern:{ui:'Inter,ui-sans-serif,system-ui,sans-serif',display:'Inter,ui-sans-serif,system-ui,sans-serif'},editorial:{ui:'Inter,ui-sans-serif,system-ui,sans-serif',display:'Georgia,"Times New Roman",serif'},rounded:{ui:'"Trebuchet MS",Arial,sans-serif',display:'"Trebuchet MS",Arial,sans-serif'},classic:{ui:'"Palatino Linotype",Palatino,serif',display:'"Palatino Linotype",Palatino,serif'}};
+const darkDefaults={bg:"#15191e",surface:"#20262d",accent:"#91a8d2",secondary:"#d1ad73",text:"#edf1f5",line:"#343d47"};
+function readTheme(key){try{return {...defaultThemes[key],...JSON.parse(localStorage.getItem("academia-theme-"+key)||"{}")}}catch{return {...defaultThemes[key]}}}
+let activeTheme=readTheme(active);
+function effectiveTheme(t){if(t.mode!=="dark"&&t.mode!=="system")return t;const isDark=t.mode==="dark"||(t.mode==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);return isDark?{...t,...darkDefaults}:t}
+function applyTheme(c){activeTheme=readTheme(active);const t=effectiveTheme(activeTheme),r=document.documentElement.style;const mix=(hex,amount)=>{const n=parseInt(hex.slice(1),16),rr=Math.round(((n>>16)&255)*(1-amount)+255*amount),gg=Math.round(((n>>8)&255)*(1-amount)+255*amount),bb=Math.round((n&255)*(1-amount)+255*amount);return "#"+[rr,gg,bb].map(v=>v.toString(16).padStart(2,"0")).join("")};r.setProperty("--bg",t.bg);r.setProperty("--surface",t.surface);r.setProperty("--surface2",t.bg);r.setProperty("--ink",t.text);r.setProperty("--text-color",t.text);r.setProperty("--muted",t.mode==="dark"?"#aab4bf":"#788078");r.setProperty("--line",t.line);r.setProperty("--accent",t.accent);r.setProperty("--secondary",t.secondary);r.setProperty("--soft",mix(t.accent,t.mode==="dark"?.78:.89));r.setProperty("--accent2",t.secondary);r.setProperty("--font-ui",fontMap[t.font||"modern"].ui);r.setProperty("--font-display",fontMap[t.font||"modern"].display);r.setProperty("--font-scale",t.size==="large"?"1.12":t.size==="compact"?"0.94":"1");r.setProperty("--radius-scale",t.radius==="sharp"?"0.55":t.radius==="soft"?"1.35":"1");document.body.style.background=t.bg;document.querySelector('meta[name="theme-color"]').content=t.bg;document.body.dataset.mode=(t.mode==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t.mode);const btn=$("darkToggle");if(btn){btn.textContent=document.body.dataset.mode==="dark"?"☀":"☾";btn.title=document.body.dataset.mode==="dark"?"Ativar modo claro":"Ativar modo escuro"}}
+function saveTheme(){localStorage.setItem("academia-theme-"+active,JSON.stringify(activeTheme));applyTheme(courses[active]);syncDrawer()}
+function setColor(key,value){activeTheme[key]=value;saveTheme()}
+function syncDrawer(){if(!$("themeDrawer"))return;const c=courses[active];$("drawerFlag").textContent=c.flag;$("drawerCourseName").textContent=c.name;["bg","surface","accent","secondary","text","line"].forEach(k=>{$("color"+k[0].toUpperCase()+k.slice(1)).value=activeTheme[k];$("code"+k[0].toUpperCase()+k.slice(1)).textContent=activeTheme[k].toUpperCase()});document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("active",b.dataset.font===activeTheme.font));document.querySelectorAll("[data-size]").forEach(b=>b.classList.toggle("active",b.dataset.size===activeTheme.size));document.querySelectorAll("[data-radius]").forEach(b=>b.classList.toggle("active",b.dataset.radius===activeTheme.radius));document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===activeTheme.mode))}
+function openDrawer(){$("themeDrawer").classList.add("open");$("drawerScrim").classList.add("open");$("themeDrawer").setAttribute("aria-hidden","false");syncDrawer()}
+function closeDrawer(){$("themeDrawer").classList.remove("open");$("drawerScrim").classList.remove("open");$("themeDrawer").setAttribute("aria-hidden","true")}
+function setDrawerTab(tab){document.querySelectorAll(".drawer-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".drawer-panel").forEach(p=>p.hidden=p.dataset.panel!==tab)}
+document.querySelectorAll(".drawer-tab").forEach(b=>b.addEventListener("click",()=>setDrawerTab(b.dataset.tab)));
+["bg","surface","accent","secondary","text","line"].forEach(k=>$("color"+k[0].toUpperCase()+k.slice(1)).addEventListener("input",e=>setColor(k,e.target.value)));
+document.querySelectorAll("[data-font]").forEach(b=>b.addEventListener("click",()=>{activeTheme.font=b.dataset.font;saveTheme()}));
+document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{activeTheme.size=b.dataset.size;saveTheme()}));
+document.querySelectorAll("[data-radius]").forEach(b=>b.addEventListener("click",()=>{activeTheme.radius=b.dataset.radius;saveTheme()}));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{activeTheme.mode=b.dataset.mode;saveTheme()}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{activeTheme={...activeTheme,...presets[b.dataset.preset]};saveTheme();setDrawerTab("colors")}));
+$("appearanceButton").addEventListener("click",openDrawer);$("drawerClose").addEventListener("click",closeDrawer);$("drawerScrim").addEventListener("click",closeDrawer);$("doneTheme").addEventListener("click",closeDrawer);
+$("resetCourseTheme").addEventListener("click",()=>{activeTheme={...defaultThemes[active]};saveTheme()});
+$("darkToggle").addEventListener("click",()=>{const now=document.body.dataset.mode;activeTheme.mode=now==="dark"?"light":"dark";saveTheme()});
+const systemMedia=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;if(systemMedia)systemMedia.addEventListener?.("change",()=>{if(activeTheme.mode==="system")applyTheme(courses[active])});
+const oldRender=render;render=function(){oldRender();activeTheme=readTheme(active);applyTheme(courses[active]);syncDrawer()};
+const oldSelectLanguage=selectLanguage;selectLanguage=function(key){oldSelectLanguage(key);activeTheme=readTheme(active);applyTheme(courses[active]);syncDrawer()};
+syncDrawer();applyTheme(courses[active]);
+
 </script>
 </body></html>
