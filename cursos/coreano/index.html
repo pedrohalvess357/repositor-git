@@ -441,5 +441,5 @@ function renderProgress(){updateStats();document.getElementById('progressUnits')
 function resetProgress(){if(!confirm('Deseja realmente apagar o progresso salvo neste navegador?'))return;progress={doneUnits:[],doneLessons:[],studiedJamo:[],correct:0,attempts:0,lastQuiz:0};saveProgress();renderProgress()}
 renderPhrases();renderHome();renderUnits();renderJamo();updateStats();
 </script>
-</body>
+<script id="academia-parent-bridge">(function(){window.addEventListener("message",function(event){if(event.origin!=="https://academia-idiomas-ctop05603-1314.vercel.app")return;var message=event.data;if(!message||message.type!=="academia:navigate"||typeof message.view!=="string")return;var target=document.getElementById(message.view);if(!target)return;try{go(message.view)}catch(error){console.error("Academia navigation bridge:",error)}})})();</script></body>
 </html>
