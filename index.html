@@ -67,7 +67,7 @@ h1,.identity-title,.section-head h2,.tile h3,.path-item strong,.focus-card stron
 @media(max-width:720px){.header-tools{gap:5px}.tool-button{width:34px;height:34px}.header{padding-right:10px}.header-right{gap:5px}.course-chip{max-width:118px}.drawer-head{padding:18px}.drawer-content{padding:16px 18px 25px}}
 
 .dashboard-note{display:flex;align-items:flex-start;gap:13px;margin:0 0 14px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.dashboard-note-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--soft);color:var(--accent);font-size:15px}.dashboard-note strong{display:block;font-size:12px;color:var(--ink)}.dashboard-note p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.5}#homeCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.home-tile{min-height:150px;padding:19px}.home-tile h3{font-size:20px}.home-tile p{font-size:12px;line-height:1.6}.home-tile .tile-icon{width:37px;height:37px;font-size:17px}.workspace-head small{max-width:55vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:1000px){#homeCards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){#homeCards{grid-template-columns:1fr 1fr}.dashboard-note{padding:12px}.workspace-head{align-items:flex-start;flex-direction:column}.workspace-head small{max-width:80vw}}@media(max-width:420px){#homeCards{grid-template-columns:1fr}}
-</style>
+.appearance-shortcut{width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;margin:0 0 14px;cursor:pointer}.appearance-shortcut>span:first-child{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--soft);color:var(--accent);font-size:17px}.appearance-shortcut strong{display:block;font-size:11px}.appearance-shortcut small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.appearance-shortcut>b{margin-left:auto;color:var(--accent)}.appearance-shortcut:hover{border-color:var(--accent);background:var(--soft)}</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -84,7 +84,7 @@ h1,.identity-title,.section-head h2,.tile h3,.path-item strong,.focus-card stron
 <aside class="sidebar" id="sidebar">
 <div class="course-identity"><div class="identity-row"><span class="identity-flag" id="sideFlag">🇰🇷</span><div><div class="identity-title" id="sideName">Coreano</div><div class="identity-sub" id="sideSub">Hangul · Língua · Cultura</div></div></div></div>
 <div class="side-caption">Ambiente de estudo</div><nav class="nav" id="courseNav"></nav>
-<div class="side-bottom"><div class="side-note"><strong id="sideNoteTitle">UMA JORNADA DE CADA VEZ</strong><p id="sideNote">Cada curso conserva seus próprios materiais, atividades e progresso.</p></div></div>
+<div class="side-bottom"><button type="button" class="appearance-shortcut" id="appearanceShortcut"><span>◐</span><span><strong>Estúdio de aparência</strong><small>Temas, cores e tipografia</small></span><b>↗</b></button><div class="side-note"><strong id="sideNoteTitle">UMA JORNADA DE CADA VEZ</strong><p id="sideNote">Cada curso conserva seus próprios materiais, atividades e progresso.</p></div></div>
 </aside>
 <main class="main">
 <div class="breadcrumb"><span>ACADEMIA DE IDIOMAS</span> / <span id="crumb">COREANO</span></div>
@@ -206,7 +206,7 @@ document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",(
 document.querySelectorAll("[data-radius]").forEach(b=>b.addEventListener("click",()=>{activeTheme.radius=b.dataset.radius;saveTheme()}));
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{activeTheme.mode=b.dataset.mode;saveTheme()}));
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{activeTheme={...activeTheme,...presets[b.dataset.preset],preset:b.dataset.preset,customized:false};saveTheme();setDrawerTab("presets")}));
-$("appearanceButton").addEventListener("click",openDrawer);$("drawerClose").addEventListener("click",closeDrawer);$("drawerScrim").addEventListener("click",closeDrawer);$("doneTheme").addEventListener("click",closeDrawer);
+$("appearanceButton").addEventListener("click",openDrawer);$("appearanceShortcut").addEventListener("click",openDrawer);$("drawerClose").addEventListener("click",closeDrawer);$("drawerScrim").addEventListener("click",closeDrawer);$("doneTheme").addEventListener("click",closeDrawer);
 $("resetCourseTheme").addEventListener("click",()=>{activeTheme={...defaultThemes[active]};saveTheme()});
 $("darkToggle").addEventListener("click",()=>{const now=document.body.dataset.mode;if(activeTheme.preset){activeTheme={...defaultThemes[active],mode:now==="dark"?"light":"dark",customized:false}}else{activeTheme.mode=now==="dark"?"light":"dark"}saveTheme()});
 const systemMedia=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;if(systemMedia)systemMedia.addEventListener?.("change",()=>{if(activeTheme.mode==="system")applyTheme(courses[active])});
