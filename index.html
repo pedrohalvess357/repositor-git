@@ -204,7 +204,6 @@ $("darkToggle").addEventListener("click",()=>{const now=document.body.dataset.mo
 const systemMedia=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;if(systemMedia)systemMedia.addEventListener?.("change",()=>{if(activeTheme.mode==="system")applyTheme(courses[active])});
 const oldRender=render;render=function(){oldRender();activeTheme=readTheme(active);applyTheme(courses[active]);syncDrawer()};
 const oldSelectLanguage=selectLanguage;selectLanguage=function(key){oldSelectLanguage(key);activeTheme=readTheme(active);applyTheme(courses[active]);syncDrawer()};
-syncDrawer();applyTheme(courses[active]);
-
+syncDrawer();applyTheme(courses[active]);render();
 </script>
 </body></html>
