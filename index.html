@@ -96,6 +96,16 @@ body[data-mode="dark"] .drawer-tab{color:var(--muted)}body[data-mode="dark"] .dr
 html,body{background:var(--bg)!important;color:var(--ink)!important}
 .header,.sidebar,.switcher,.course-chip,.header-icon,.tool-button,.language,.theme-drawer,.drawer-head,.drawer-actions{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .main{background:var(--bg)!important;color:var(--ink)!important}.welcome-main{background:var(--soft)!important;color:var(--ink)!important}.focus-card,.tile,.path-item,.side-note,.appearance-shortcut,.preview-card{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+/* Reliable dark-mode contrast independent of inherited browser color styles */
+body[data-mode="dark"],html:has(body[data-mode="dark"]){background-color:#15191e!important;color:#edf1f5!important}
+body[data-mode="dark"] .header,body[data-mode="dark"] .sidebar,body[data-mode="dark"] .switcher,body[data-mode="dark"] .course-chip,body[data-mode="dark"] .header-icon,body[data-mode="dark"] .tool-button,body[data-mode="dark"] .language,body[data-mode="dark"] .theme-drawer,body[data-mode="dark"] .drawer-head,body[data-mode="dark"] .drawer-actions{background-color:#20262d!important;color:#edf1f5!important;border-color:#39434e!important}
+body[data-mode="dark"] .main{background-color:#15191e!important;color:#edf1f5!important}
+body[data-mode="dark"] .welcome-main{background-color:#26332d!important;border-color:#3c5044!important;color:#edf3ee!important}
+body[data-mode="dark"] .focus-card,body[data-mode="dark"] .tile,body[data-mode="dark"] .path-item,body[data-mode="dark"] .side-note,body[data-mode="dark"] .appearance-shortcut,body[data-mode="dark"] .preview-card,body[data-mode="dark"] .preset,body[data-mode="dark"] .choice{background-color:#20262d!important;color:#edf1f5!important;border-color:#39434e!important}
+body[data-mode="dark"] .tile p,body[data-mode="dark"] .path-item small,body[data-mode="dark"] .welcome-main p,body[data-mode="dark"] .focus-card p,body[data-mode="dark"] .side-note p,body[data-mode="dark"] .drawer-head p,body[data-mode="dark"] .drawer-course small{color:#aeb9c1!important}
+body[data-mode="dark"] .nav button{color:#aeb9c1!important}body[data-mode="dark"] .nav button.active{background-color:#2b3932!important;color:var(--accent)!important}
+body[data-mode="dark"] .secondary,body[data-mode="dark"] .drawer-close{background-color:#20262d!important;color:#edf1f5!important;border-color:#39434e!important}
 </style>
 </head>
 <body>
